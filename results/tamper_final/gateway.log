@@ -1,0 +1,27 @@
+anchor client: account 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, first nonce 5301
+Connected to Mosquitto, subscribed to sensors/#
+Gateway running in mode 'anchoring', 2 workers, batch window 500 ms. Logs: results/tamper_20261116_203432/anchoring_20261116_203433_tamper*.csv. Waiting for data...
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+11 saved, 0 rejected, backlog 0, CPU 9%, chain pending 2
+14 saved, 0 rejected, backlog 0, CPU 10%, chain pending 4
+batch 5: 4 messages, root 3961ca4604a5... confirmed in block 290
+batch 6: 7 messages, root ebe95e8d79a2... confirmed in block 290
+batch 7: 7 messages, root 61d7a93c3aac... confirmed in block 290
+batch 8: 7 messages, root 3b74293c524f... confirmed in block 290
+14 saved, 0 rejected, backlog 0, CPU 9%, chain pending 2
+invalid signature from tamper_1: rejected
+message from tamper_2 older than 5 s: rejected
+1 saved, 2 rejected, backlog 0, CPU 8%, chain pending 3
+batch 9: 7 messages, root b1be49a477df... confirmed in block 291
+batch 10: 7 messages, root 19f44d61fb44... confirmed in block 291
+batch 11: 1 messages, root c9a432ce5b76... confirmed in block 291
+0 saved, 0 rejected, backlog 0, CPU 5%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 7%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+
+Stopping...
+0 saved, 0 rejected, backlog 0, CPU 5%, chain pending 0
+Stopped.

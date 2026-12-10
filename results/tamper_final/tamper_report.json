@@ -1,0 +1,39 @@
+{
+ "time": "20261116_203432",
+ "results": {
+  "in_flight": {
+   "genuine_messages_accepted": "40 of 40",
+   "payload_changed_in_flight": "invalid_signature",
+   "detected_in_flight": true,
+   "replayed_old_message": "too_old",
+   "detected_replay": true
+  },
+  "record_before": {
+   "device": "tamper_6",
+   "seq": 1,
+   "batch": 6,
+   "signature_valid": true,
+   "root": "ebe95e8d79a2b8e682fd8b238a9be0fae9749bef22fce8c1961e4050dac9c120",
+   "root_on_chain": true,
+   "batch_count_on_chain": 7,
+   "block_number": 290,
+   "proof_hashes": 3,
+   "proof_bytes": 96
+  },
+  "record_at_rest_changed": {
+   "payload_now": "TAMPEREDXXXXXXXX...",
+   "signature_valid": false,
+   "root_on_chain": false,
+   "detected_by_signature": true,
+   "detected_by_merkle_proof": true,
+   "proof_bytes": 96
+  },
+  "record_deleted": {
+   "records_on_chain_for_batch": 7,
+   "records_left_in_influxdb": 6,
+   "detected_by_count": true,
+   "other_records_still_provable": "5 of 5"
+  }
+ },
+ "all_detected": true
+}
