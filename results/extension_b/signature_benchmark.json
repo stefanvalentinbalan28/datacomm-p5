@@ -1,0 +1,41 @@
+[
+ {
+  "scheme": "HMAC-SHA256",
+  "key_at_gateway": "shared secret",
+  "sign_us": 2.630863700005648,
+  "sign_ci": 0.12087756675060647,
+  "verify_us": 2.797359599981064,
+  "verify_ci": 0.1766593105570452,
+  "signature_bytes": 32,
+  "signature_hex_chars": 64,
+  "can_gateway_forge": "yes",
+  "cpu_percent_50": 0.03300884327977655,
+  "cpu_percent_200": 0.13147590119911
+ },
+ {
+  "scheme": "Ed25519",
+  "key_at_gateway": "public key at the gateway",
+  "sign_us": 21.494407000045612,
+  "sign_ci": 0.8545373511624448,
+  "verify_us": 52.950265400022545,
+  "verify_ci": 0.5830104024447709,
+  "signature_bytes": 64,
+  "signature_hex_chars": 128,
+  "can_gateway_forge": "no",
+  "cpu_percent_50": 0.6248131317202661,
+  "cpu_percent_200": 2.48866247380106
+ },
+ {
+  "scheme": "ECDSA secp256k1",
+  "key_at_gateway": "public key at the gateway",
+  "sign_us": 2179.678321000074,
+  "sign_ci": 375.2236536498004,
+  "verify_us": 4025.484006899978,
+  "verify_ci": 491.612223094935,
+  "signature_bytes": 65,
+  "signature_hex_chars": 130,
+  "can_gateway_forge": "no",
+  "cpu_percent_50": 47.50071128141974,
+  "cpu_percent_200": 189.19774832429894
+ }
+]
