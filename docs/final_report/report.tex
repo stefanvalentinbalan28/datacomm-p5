@@ -8,6 +8,7 @@
 \usepackage{lmodern}
 \usepackage[margin=2.0cm]{geometry}
 \usepackage{graphicx}
+\usepackage[export]{adjustbox}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{caption}
@@ -45,7 +46,7 @@
 		\vspace{2cm}
 		{\large Group: 442G\par}
 		\vspace{0.8cm}
-		{\large Galea Andreea\\[3pt] Popescu Daniel\\[3pt] B\u{a}lan \c{S}tefan\par}
+		{\large Galea Andreea-Maria\\[3pt] Popescu Mihai-Daniel\\[3pt] B\u{a}lan \c{S}tefan-Valentin\par}
 		\vfill
 		{\large Submission date: 11 December 2026\par}
 		\vspace{0.5cm}
@@ -78,7 +79,7 @@ Sensor data used for decisions, such as traffic counts, air-quality readings or 
 		\item Measure latency, throughput, backlog and resource cost of the three modes with the required experiment matrix.
 		\item Show that modified or deleted data is detected.
 	\end{itemize}
-	\noindent\textbf{Specific questions.} (1) Does anchoring slow down the storage of data? (2) How long does it take until a message is provably intact? (3) Can the chain take one transaction per message? (4) How do the block period and the batch window change the cost?
+	\noindent\textbf{Specific questions.} (1) Does the blockchain slow down saving the data? (2) How long until we can prove a message was not changed? (3) Can we send one transaction per message? (4) Does batching solve this?
 
 	\noindent\textbf{Scope.} Everything runs on one computer: simulated sensors, an emulated network between sensors and broker, and a private blockchain. Public blockchains, transaction fees and real devices are outside the scope.
 
@@ -129,11 +130,11 @@ Sensor data used for decisions, such as traffic counts, air-quality readings or 
 			\toprule
 			\textbf{Stage} & \textbf{Software} & \textbf{Package owner} \\
 			\midrule
-			Simulated sensors      & Python, PyNaCl (Ed25519)      & A -- Popescu Daniel \\
+			Simulated sensors      & Python, PyNaCl (Ed25519)      & A -- Popescu Mihai-Daniel \\
 			Broker                 & Eclipse Mosquitto 2           & A \\
-			Gateway                & Python, paho-mqtt, hashlib    & B -- Galea Andreea \\
+			Gateway                & Python, paho-mqtt, hashlib    & B -- Galea Andreea-Maria \\
 			Time-series store      & InfluxDB 2.7 + Grafana 13     & B \\
-			Blockchain             & Hyperledger Besu, QBFT, $4$ validators & C -- B\u{a}lan \c{S}tefan \\
+			Blockchain             & Hyperledger Besu, QBFT, $4$ validators & C -- B\u{a}lan \c{S}tefan-Valentin \\
 			Smart contract         & Solidity 0.8.28 (\texttt{Anchor.sol}) & C \\
 			\bottomrule
 		\end{tabular}
@@ -189,31 +190,6 @@ Sensor data used for decisions, such as traffic counts, air-quality readings or 
 		\item If two nodes fail, the chain stops instead of producing a wrong block.
 	\end{itemize}
 
-	\subsection{Problems found while scaling up}
-	\label{sec:problems}
-
-The system of the midterm worked at 50 devices. Scaling it to 200 devices and adding full-record mode exposed four problems; each one changed the design.
-
-	\begin{table}[H]
-		\centering
-		\small
-		\begin{tabular}{@{}p{4.1cm} p{5.3cm} p{5.6cm}@{}}
-			\toprule
-			\textbf{What went wrong} & \textbf{Cause} & \textbf{What we changed} \\
-			\midrule
-			At 200 devices the gateway fell behind and its queue grew. & One worker waits for every InfluxDB write, so it is at its limit: it stored only about 430 of the 470\,msg/s. & 8 worker threads taking messages from one queue. Now 471\,msg/s are stored and the queue stays at a few messages. \\
-			\addlinespace
-			With a stalled chain the gateway CPU rose to about 110\,\%. & The first chain client started one thread per transaction, each asking the chain every 50\,ms; the threads piled up. & One sender thread and one tracker thread that reads each new block once and confirms all transactions in it. \\
-			\addlinespace
-			In full-record mode transactions were dropped, and later ones never confirmed. & Besu refuses a transaction whose nonce is more than about 200 ahead of the confirmed one. A refused transaction leaves a gap, and every later nonce waits for it. & At most 150 transactions in flight. This is also the origin of the roughly 75\,tx/s limit of one account (Section~\ref{sec:fullrecord}). \\
-			\addlinespace
-			After an overloaded run the next run started with old transactions still in the chain. & Unconfirmed transactions stay in the node's pool, so the next run is not independent. & The runner checks the chain before every run and resets it when it is not clean; it also resets it when the block period changes. \\
-			\bottomrule
-		\end{tabular}
-		\caption{Problems found while scaling up, and the change each one led to.}
-		\label{tab:problems}
-	\end{table}
-
 	\section{Experimental setup and methodology}
 
 	\textbf{Baseline:} the \textsf{nochain} mode. The traffic is synthetic (Table~\ref{tab:load}), because we need to control the rate and repeat it exactly. The network between sensors and broker has 20\,ms delay, 5\,ms jitter and 1\,\% loss; the default chain settings are a 2\,s block period and a 500\,ms batch window.
@@ -243,7 +219,7 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 		\item \textbf{Run:} 120\,s; the first 20\,s are discarded as warm-up (17\,\%, within the required 10--20\,\%).
 		\item \textbf{Seed:} fixes every random choice (start times, alert times, device keys), so all modes receive exactly the same traffic for the same seed. The three modes of one seed run back to back.
 		\item \textbf{Statistics:} mean over the five seeds with a 95\,\% confidence interval (Student's $t$); p50 and p95 per run, averaged over the seeds; p99 only when a run has at least 1000 samples.
-		\item \textbf{Clock:} everything runs on one machine (Intel Core i7-10870H, 16 threads, 14\,GB, Ubuntu 26.04, Docker 29), so all timestamps share one clock.
+		\item \textbf{Clock:} everything runs on one machine, so all timestamps share one clock.
 		\item \textbf{Fairness:} the chain is checked before every chain run and reset if a previous run left transactions stuck; the same gateway (8 workers) is used in every run.
 		\item \textbf{Logs:} one CSV row per message, per batch and per second. Every number and figure is computed by a script from these logs (\texttt{analysis/analyze\_matrix.py}).
 		\item \textbf{Reproducibility:} one command, \texttt{bash start.sh}, starts all services, deploys the contract and reproduces the main comparison; \texttt{bash start.sh matrix} runs the whole matrix.
@@ -280,7 +256,7 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 \noindent\fbox{\parbox{0.96\linewidth}{\small
 	\textbf{Key findings (details and figures below).}
 	\begin{enumerate}\setlength{\itemsep}{1pt}
-		\item \textbf{Anchoring does not slow down storing the data.} The median $L_2$ is \NFiftyLtwoMed\,ms without a chain and \AFiftyLtwoMed\,ms with anchoring at 50 devices (\NTwoHLtwoMed\ and \ATwoHLtwoMed\,ms at 200).
+		\item \textbf{Anchoring does not slow down storing the data.} The median $L_2$ is \NFiftyLtwoMed\,ms without a chain and \AFiftyLtwoMed\,ms with anchoring at 50 devices (\NTwoHLtwoMed\ and \ATwoHLtwoMed\,ms at 200). The gateway with 8 workers keeps up with 200 devices (\NTwoHThr\ messages stored per second).
 		\item \textbf{Anchoring delays only the proof of integrity.} The end-to-end median rises from \NFiftyEeMed\,ms to \AFiftyEeMed\,ms at 50 devices and from \NTwoHEeMed\,ms to \ATwoHEeMed\,ms at 200. \textbf{It does not grow with the number of devices:} the two values are within the noise of each other.
 		\item \textbf{The chain keeps up with anchoring:} \AFiftyTxs\ transactions per second, \ATwoHShare\,\% of the messages confirmed, no failed transaction.
 		\item \textbf{One transaction per message (full-record) does not work at either scale:} the chain confirms only about \FFiftyTxs\ transactions per second, a queue grows during the whole run, and only \FFiftyShare\,\% (50 devices) and \FTwoHShare\,\% (200 devices) of the stored messages are anchored when the run ends.
@@ -305,7 +281,7 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 			full-record & 200 & \vc{\FTwoHLoneMed}{\FTwoHLoneMedCi} & \vc{\FTwoHLtwoMed}{\FTwoHLtwoMedCi} & \vc{\FTwoHLthrMed}{\FTwoHLthrMedCi} & \vc{\FTwoHEeMed}{\FTwoHEeMedCi} & \vc{\FTwoHEeNf}{\FTwoHEeNfCi} \\
 			\bottomrule
 		\end{tabular}
-		\caption{Latency, mean over the \AFiftyRuns\ seeds of the per-run median (p50) and 95th percentile (p95), $\pm$ 95\,\% confidence interval. Warm-up discarded. Full-record mode: only messages whose root was confirmed have an $L_3$ or end-to-end value.}
+		\caption{Latency, mean over the \AFiftyRuns\ seeds of the per-run median (p50) and 95th percentile (p95), $\pm$ 95\,\% confidence interval. Warm-up discarded. Full-record mode: only messages whose root was confirmed have an $L_3$ or end-to-end value. $L_1$ is mostly the 20\,ms network delay added by \texttt{netem}; lost packets are resent by TCP, so no message is lost.}
 		\label{tab:latency}
 	\end{table}
 
@@ -337,18 +313,8 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 		\label{fig:latency}
 	\end{figure}
 
-	\noindent\textbf{What the results show:}
-	\begin{itemize}
-		\item \textbf{Storing the data is not slowed down by anchoring.} $L_1$ and $L_2$ are the same in no-chain and anchoring at both scales; \textbf{the gateway with 8 workers keeps up with 200 devices} (\NTwoHThr\ msg/s stored; the gateway queue holds on average \NTwoHBlogMean\ messages, and its largest value in a run is \NTwoHBlogMax\ without a chain and \ATwoHBlogMax\ with anchoring, averaged over the five runs).
-		\item \textbf{Anchoring adds only waiting.} The end-to-end median grows from \NFiftyEeMed\,ms to \AFiftyEeMed\,ms at 50 devices and from \NTwoHEeMed\,ms to \ATwoHEeMed\,ms at 200 devices (Section~\ref{sec:discussion}). \textbf{Four times more traffic} (118 to 471 messages per second) \textbf{hardly changes it}: the individual runs lie between 1343 and 1567\,ms at 50 devices and between 1226 and 1538\,ms at 200, so the small difference between the two means is not significant.
-		\item \textbf{The chain keeps up with anchoring:} \AFiftyTxs\ transactions per second protect \AFiftyThr\ messages per second at 50 devices, and \ATwoHTxs\ protect \ATwoHThr\ at 200; \ATwoHShare\,\% of the messages get their root confirmed.
-		\item \textbf{Full-record does not:} see Section~\ref{sec:fullrecord}.
-		\item No message was lost or rejected in any run : MQTT runs over TCP, which resends what \texttt{netem} drops, so a lost packet costs extra delay, not a lost message.
-	\end{itemize}
-
 	\noindent\textbf{Why 50 and 200 devices look almost the same in Figure~\ref{fig:latency}.} The load is really four times higher (118 and 471 messages per second, and the gateway CPU rises from \NFiftyCpu\,\% to \NTwoHCpu\,\% without a chain), but \textbf{neither scale overloads the system} in no-chain or anchoring mode. $L_1$ is the network (\texttt{netem}), $L_2$ is the work for one message, and $L_3$ is the wait for the next block; none of the three depends on how many messages arrive, as long as nothing queues up. The logarithmic axis also hides small differences. Only full-record mode differs a lot between the scales, because it is the only one that saturates.
 
-	\noindent\textbf{The network impairment (20\,ms delay, 5\,ms jitter, 1\,\% loss) is switched on in every one of the 50 runs.} The statement fixes it as a default of the scenario, so it is a constant of the experiment and not a factor of the matrix. It is visible in $L_1$: \textbf{the shortest $L_1$ of every no-chain run is 15.4 to 15.6\,ms}, that is the 20\,ms delay minus the 5\,ms jitter; the median is \NFiftyLoneMed\,ms and the 95th percentile \NFiftyLoneNf\,ms at 50 devices. The tail comes from the jitter, from bursts waiting behind each other and from the retransmission of lost packets. \textbf{No message is lost in any run}, because TCP resends what \texttt{netem} drops.
 
 	\begin{figure}[H]
 		\centering
@@ -406,34 +372,55 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth]{fig_backlog.png}
-		\caption{Transactions waiting for the chain, over time (thin lines: single runs, thick line: mean). \textbf{Full-record grows linearly during the whole run at both scales} (one waiting transaction is one message). \textbf{Anchoring stays at 2 to 3 waiting transactions} (the roots of the last 2\,s); on this scale the line lies on zero, but it does not grow. One anchoring item is a batch root that protects hundreds of messages.}
+		\makebox[\linewidth][c]{\includegraphics[width=1.08\linewidth]{fig_backlog.png}}
+		\caption{Transactions waiting for the chain over time.}
 		\label{fig:backlog}
 	\end{figure}
 
+	\noindent\textbf{What it shows:} how many transactions are waiting for the blockchain at each moment of a run (left: 50 devices, right: 200).
+	\begin{itemize}
+		\item \textbf{Full-record (green):} every message is its own transaction. 118 or 470 arrive each second, but the chain confirms only about 75, so the others wait. The line keeps climbing, to about \FFiftyQueueEnd\ and \FTwoHQueueEnd\ waiting transactions.
+		\item \textbf{Anchoring (orange):} all the messages of 500\,ms share one transaction, so there are only 2 per second. The chain handles them all, and the line stays at zero.
+	\end{itemize}
+	\noindent\textbf{Conclusion:} full-record cannot keep up with the traffic; anchoring can.
+
+
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth]{fig_chain_load.png}
-		\caption{Left: messages stored per second (grey) and messages protected on the chain per second (coloured). \textbf{With anchoring the two bars are equal; with full-record the chain protects only 75 messages per second.} Right: confirmed transactions per second: 2 with anchoring, 75 (the limit of one account) with full-record.}
+		\makebox[\linewidth][c]{\includegraphics[width=1.08\linewidth]{fig_chain_load.png}}
+		\caption{Left: messages stored (grey) and protected on the chain (coloured) per second. Right: transactions per second.}
 		\label{fig:chainload}
 	\end{figure}
 
+	\noindent\textbf{What it shows:} on the left, how many messages are saved each second (grey) and how many of them also get onto the blockchain (coloured). On the right, how many transactions per second this takes.
 	\begin{itemize}
-		\item \textbf{The chain confirms about \FFiftyTxs\ (50 devices) and \FTwoHTxs\ (200 devices) transactions per second, whatever the load.} That is the capacity of one account: Besu accepts at most about 200 not yet mined transactions from one sender, and blocks come every 2\,s, so one account can confirm roughly 75 to 100 transactions per second. Nothing else changed between the two scales, which is why the two rates are almost equal.
-		\item \textbf{Offered load is above that rate at both scales:} 118 messages per second at 50 devices and 470 at 200. The queue (Figure~\ref{fig:backlog}) grows by about 45 messages per second at 50 devices and about 390 at 200 devices, and at the end of a run \FFiftyQueueEnd\ and \FTwoHQueueEnd\ messages are still waiting. A message stored at the end would wait about \FFiftyQueueDelay\,s at 50 devices and \FTwoHQueueDelay\,s at 200 devices for its root to be confirmed.
-		\item \textbf{Anchored share:} \FFiftyShare\,\% of the messages stored at 50 devices and \FTwoHShare\,\% at 200 devices had their root confirmed before the run ended. The queue is first in, first out, so during the run the chain works on the oldest messages. This is why the $L_3$ and end-to-end values of full-record mode in Table~\ref{tab:latency} understate the problem: they exist only for the confirmed messages, which are the earliest ones (about 31\,s at 50 devices, about 111\,s at 200), while the last messages would wait much longer, as computed above.
-		\item \textbf{Gateway cost:} $L_2$ doubles to about \FFiftyLtwoMed\,ms and the gateway uses \FFiftyCpu\,\% (50 devices) and \FTwoHCpu\,\% (200) of a core, against \AFiftyCpu\,\% and \ATwoHCpu\,\% with anchoring: the extra work is signing and sending one transaction per message and watching the chain.
-		\item This is the result the statement predicts, and it is also the argument for the Merkle tree: batching turns \NTwoHThr\ messages per second into 2 transactions per second.
+		\item \textbf{Anchoring (orange):} the two bars are equal, so every saved message is protected, using only 2 transactions per second.
+		\item \textbf{Full-record (green):} the coloured bar stops at 75, although 118 or 470 messages are saved each second. It uses 75 transactions per second and still protects only \FFiftyShare\,\% (50 devices) and \FTwoHShare\,\% (200 devices) of the messages.
 	\end{itemize}
+	\noindent\textbf{Conclusion:} anchoring protects more messages with far fewer transactions.
 
+
+
+
+\newpage
 \subsection{Anchoring parameters: block period and batch window}\label{sec:params}
 
 	\begin{figure}[H]
 		\centering
-		\includegraphics[width=\linewidth]{fig_sweeps.png}
-		\caption{Anchoring at 200 devices, one factor at a time, 5 seeds, 95\,\% confidence intervals. Left: block period (batch window 500\,ms). Middle: batch window (block period 2\,s). Right: transactions per second.}
+		\makebox[\linewidth][c]{\adjincludegraphics[trim={0 0 {.3333\width} 0},clip,width=0.868\linewidth]{fig_sweeps.png}}
+
+		\adjincludegraphics[trim={{.6667\width} 0 0 0},clip,width=0.434\linewidth]{fig_sweeps.png}
+		\caption{Anchoring at 200 devices, one setting changed at a time (5 seeds, 95\,\% confidence intervals). Top left: block period. Top right: batch window. Bottom: transactions per second for each batch window.}
 		\label{fig:sweeps}
 	\end{figure}
+
+	\noindent\textbf{What it shows:} what happens to anchoring when we change one of its two settings. Orange is the time from closing a batch until it is on the blockchain ($L_3$); purple is the whole journey of a message. Lower is faster.
+	\begin{itemize}
+		\item \textbf{Block period} (how often the chain makes a new block): going from 1\,s to 5\,s, the whole journey grows from \SweepBpOneEeMed\ to \SweepBpFiveEeMed\,ms, because a batch waits longer for the next block. The number of transactions stays at 2 per second.
+		\item \textbf{Batch window} (how long we collect messages): going from 250 to 1000\,ms, the transactions drop from 4 to 1 per second, but the journey grows from \SweepBwTwoFiftyEeMed\ to \SweepBwThousandEeMed\,ms. Between 250 and 500\,ms the difference in time is within the noise.
+	\end{itemize}
+	\noindent\textbf{Conclusion:} the block period mainly decides how long we wait; the batch window mainly decides how many transactions we send. We keep 2\,s and 500\,ms.
+
 
 	\begin{table}[H]
 		\centering
@@ -455,11 +442,7 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 		\label{tab:sweeps}
 	\end{table}
 
-	\begin{itemize}
-		\item \textbf{Block period:} $L_3$ follows it almost linearly, from \SweepBpOneLthrMed\,ms at 1\,s to \SweepBpFiveLthrMed\,ms at 5\,s: a batch waits for the next block, so on average about half a block period plus a little processing. The number of transactions does not change (\SweepBpOneTxs\ to \SweepBpFiveTxs\ per second); what a shorter period costs is more blocks for the validators.
-		\item \textbf{Batch window:} it changes the number of transactions (\SweepBwTwoFiftyTxs, \SweepBwFiveHundredTxs\ and \SweepBwThousandTxs\ per second for 250, 500 and 1000\,ms) and the size of a batch, but it moves the end-to-end latency only through the batch wait ($\approx$ half the window): \textbf{1000\,ms is clearly slower than 250\,ms} (\SweepBwThousandEeMed\ against \SweepBwTwoFiftyEeMed\,ms), while the difference between 250 and 500\,ms is within the noise. A shorter window means less waiting but more transactions; a longer one the opposite.
-		\item \textbf{Block period is the lower bound:} no choice of window gets the end-to-end median below what the block period dictates.
-	\end{itemize}
+
 
 \subsection{Tamper test}
 
@@ -506,7 +489,21 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 \subsection{Extension A: anomaly detection on gateway statistics}
 	\label{sec:anomaly}
 
-	\textbf{Question:} can simple statistics that the gateway already writes show a duplicated message, a timestamp that goes backwards, or a run of failed batches? \textbf{Method} (\texttt{analysis/anomaly\_detection.py}): the 10 anchoring runs of the matrix (50 and 200 devices) contain none of these events. We put \emph{seeded} anomalies into a copy of each run: per run 9 episodes (3 kinds $\times$ 3 strengths: 1, 3, 10 events per second, or 2, 3, 5 failed batches in a row), plus harmless single events that must \emph{not} raise an alarm. Per second the detector computes, over the last 3\,s, the number of duplicates (same \texttt{device\_id} and \texttt{seq}, hence the same hash), the number of backwards timestamps, and the longest run of failed batches. It raises an alarm when the statistic reaches a threshold. \textbf{The thresholds are learned on the runs of seeds 1 to 3 and the evaluation uses only seeds 4 and 5}, with their own seeded anomalies.
+	\noindent\textbf{Question:} can the statistics that the gateway already writes reveal that something is wrong?
+
+	\noindent\textbf{What the detector looks for}, every second, over the last 3\,s:
+	\begin{itemize}
+		\item \textbf{duplicates:} the same message (same \texttt{device\_id} and \texttt{seq}) arriving again;
+		\item \textbf{backwards timestamps:} a time that goes back;
+		\item \textbf{failure streaks:} several failed batches in a row.
+	\end{itemize}
+	It raises an alarm when a count reaches a threshold.
+
+	\noindent\textbf{How we tested it} (\texttt{analysis/anomaly\_detection.py}):
+	\begin{itemize}
+		\item Our 10 anchoring runs contain no such problems, so we added them on purpose to copies of the logs: 9 episodes per run (3 kinds $\times$ 3 strengths), plus harmless single events that must \emph{not} raise an alarm.
+		\item The thresholds are learned on seeds 1 to 3; the evaluation uses only seeds 4 and 5.
+	\end{itemize}
 
 	\begin{table}[H]
 		\centering
@@ -522,10 +519,18 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 		\label{tab:anomaly}
 	\end{table}
 
-	\textbf{All 36 episodes are found, the first alarm comes within a second, and the harmless single events cause no alarm}, because the learned threshold is 2 for every kind: one event is normal, two within 3\,s are not. The recall of 0.80 to 0.93 counts seconds, and is below 1 because a one-event-per-second episode needs two seconds before the sum reaches the threshold. \textbf{Limit:} the anomalies were inserted into recorded logs, not produced live by the sensors, and the events are easy to tell apart from clean data; the result shows that the statistics are enough, not that every real fault would be found.
+	\noindent\textbf{Results:}
+	\begin{itemize}
+		\item All 36 episodes are found, the first alarm comes within a second, and the harmless single events cause no alarm.
+		\item The learned threshold is 2 for every kind: one event is normal, two within 3\,s are not.
+		\item Recall (0.80 to 0.93) is below 1 because it counts seconds, and a weak episode needs two seconds to reach the threshold.
+	\end{itemize}
+	\noindent\textbf{Limitation:} the problems were added to recorded logs, not produced live by the sensors, so a real fault could be harder to find.
 
 \subsection{Discussion: why the results look the way they do}
 	\label{sec:discussion}
+
+	\noindent The individual results are already discussed under Figures~\ref{fig:latency}, \ref{fig:backlog}, \ref{fig:chainload} and~\ref{fig:sweeps}. Here we summarise where the latency of anchoring comes from.
 
 	\begin{table}[H]
 		\centering
@@ -546,49 +551,45 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 
 	\begin{itemize}
 		\item \textbf{Waiting, not work.} Almost all of the added time is waiting: first for the batch to close, then for the next block. The work (Merkle tree, transaction, contract) takes tens of milliseconds.
-		\item \textbf{Two clocks.} Batches close every 0.5\,s, blocks come every 2\,s, so four batches go into each block and wait about 0.2, 0.7, 1.2 and 1.7\,s. Their average, about 0.95\,s, is close to the measured mean $L_3$ of \ATwoHLthrMean\,ms.
-		\item \textbf{Stored vs.\ provable.} In both modes the data is stored and visible after about 35\,ms. The extra second is the time until it becomes \emph{provable}. Anchoring runs in separate threads and never delays storage.
 		\item \textbf{It scales with the batch, not with the devices.} One root covers any batch, so going from 118 to 470 messages per second leaves the end-to-end latency and the transaction rate unchanged; only the batch gets bigger (\AFiftyBatchSize\ to \ATwoHBatchSize\ messages).
-		\item \textbf{The cost of anchoring is a choice of two numbers.} The block period sets the floor of the latency; the batch window trades latency for load on the chain. One transaction per message is not an option on a single account.
 	\end{itemize}
 
 	\subsection{Unexpected outcomes and incomplete results}
-
+	\noindent\textbf{Unexpected outcomes}
 	\begin{itemize}
-		\item All 50 runs of the matrix completed. In full-record mode $L_3$ and end-to-end latency are \emph{incomplete}: they exist only for the messages confirmed before the run ended (Section~\ref{sec:fullrecord}).
-		\item Four times more devices did not increase the latency of anchoring, because nothing queues up.
-		\item The third optional extension (validator stress) was not done.
+		\item \textbf{More devices did not make anchoring slower:} four times more traffic gave almost the same latency, because nothing queues up.
+		\item \textbf{$L_3$ is higher than at the midterm} (747\,ms then, \AFiftyLthrMed\,ms now, at 50 devices). The midterm had a single run, and $L_3$ varies a lot between runs, depending on when the batches close relative to the blocks.
+		\item \textbf{The gateway uses more CPU than at the midterm} (\NFiftyCpu\,\% instead of 8\,\%, without a chain), because it now runs 8 worker threads.
 	\end{itemize}
 
-\noindent\textbf{Why the numbers differ from the midterm report.} The midterm used one seed and a gateway with one worker. The final numbers are means over five seeds with the 8-worker gateway and the new chain client. $L_3$ depends on where the 500\,ms batches fall inside the 2\,s block cycle, so one seed (747\,ms at the midterm) can lie far from the five-seed mean (\AFiftyLthrMed\,$\pm$\,\AFiftyLthrMedCi\,ms at 50 devices). The gateway process now runs more threads, and its CPU use is higher (\NFiftyCpu\,\% instead of 8\,\% without a chain at 50 devices). The conclusions did not change: anchoring leaves storing untouched and adds only waiting.
+	\noindent\textbf{Incomplete results.} We completed all 50 runs of the experiment matrix. Only two things are missing:
+	\begin{itemize}
+		\item \textbf{Some full-record delays:} many messages were still waiting when a run ended, so we could measure the delay ($L_3$ and end to end) only for those that reached the chain. The real delay is even longer.
+		\item \textbf{One optional extension} (validator stress) was not done: we chose the other two, because this one needs seven validators and many more runs on the same laptop.
+	\end{itemize}
 
+	\newpage
 	\section{Conclusions and limitations}
 
-	The objectives were achieved: the pipeline works in all three modes, the required 50 runs were completed, and every tested modification was detected. The answers to our questions, supported by the measurements:
+	The objectives were achieved: all three modes work, all 50 runs were completed and every tested modification was detected.
 	\begin{enumerate}
-		\item \textbf{Anchoring does not slow down storage:} median $L_2$ is \NTwoHLtwoMed\,ms without and \ATwoHLtwoMed\,ms with anchoring at 200 devices.
-		\item \textbf{A message is provably intact after about 1.4\,s} (median end to end \AFiftyEeMed\,ms at 50 and \ATwoHEeMed\,ms at 200 devices), against about 35\,ms until it is stored.
-		\item \textbf{One transaction per message is not possible with one account:} about \FTwoHTxs\ transactions per second are confirmed and only \FTwoHShare\,\% of the messages are anchored at 200 devices.
-		\item \textbf{The block period sets the latency, the batch window sets the number of transactions.} We keep 2\,s and 500\,ms as a compromise.
+		\item \textbf{Anchoring does not slow down storing the data.}
+		\item \textbf{The proof of integrity comes about 1.4\,s later,} mostly because of waiting for the next block.
+		\item \textbf{One transaction per message does not work:} the chain confirms only about 75 per second.
+		\item \textbf{Batching is the solution:} 2 transactions per second protect all the messages.
 	\end{enumerate}
 
 	\subsection{Limitations}
-
-\begin{itemize}
-		\item The four validators run on one laptop: the consensus is real, but the validators are not independent as they would be in a real deployment, and the network between them is local.
-		\item The gateway's blockchain key is a public test key, kept so anyone can reproduce the setup. Sensor keys are derived from the seed so runs are reproducible; real devices would hold random private keys.
-		\item The full-record capacity is that of one sending account on this Besu configuration. Several accounts, or a larger pool limit, would raise it; we did not test this.
-		\item The signature benchmark measures the cost of the operations, not a full run with each scheme.
-		\item Five seeds per point, 120\,s per run, one machine: the confidence intervals cover the variation between seeds, not between machines.
+	\begin{itemize}
+		\item Everything runs on one laptop, including the four validators.
+		\item The keys are test keys, so that the results can be reproduced.
+		\item The 75 transactions per second limit is for one sending account.
 	\end{itemize}
 
 	\subsection{Possible improvements}
-
 	\begin{itemize}
-		\item Send transactions from several accounts, to raise the limit of full-record mode.
-		\item Write to InfluxDB in small groups, so the gateway needs fewer worker threads.
-		\item Run the four validators on separate machines, to include the real network delay between them.
-		\item Close a batch just before a new block is expected, to shorten the wait.
+		\item Send transactions from several accounts, to raise that limit.
+		\item Run the validators on separate machines.
 	\end{itemize}
 
 	\section{Individual contributions}
@@ -600,20 +601,21 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 			\toprule
 			\textbf{Member} & \textbf{Implementation} & \textbf{Experiments} & \textbf{Analysis} \\
 			\midrule
-			Popescu Daniel (A) & Sensor simulator, Ed25519 signing, \texttt{netem}, experiment runner & The 50-run matrix, signature benchmark & KPI computation, figures, comparison of signature schemes \\
+			Popescu Mihai-Daniel (A) & Sensor simulator, Ed25519 signing, \texttt{netem}, experiment runner & The 50-run matrix, signature benchmark (Extension~B) & KPI computation, figures, comparison of signature schemes \\
 			\addlinespace
-			Galea Andreea (B) & Gateway: verification, worker threads, batching, Merkle tree, InfluxDB writes, full-record mode; Grafana & Tamper test & Storage latency, backlog and gateway cost \\
+			Galea Andreea-Maria (B) & Gateway: verification, worker threads, batching, Merkle tree, InfluxDB writes, full-record mode; Grafana & Tamper test & Storage latency, backlog and gateway cost \\
 			\addlinespace
-			B\u{a}lan \c{S}tefan (C) & Besu network, \texttt{Anchor.sol} and its tests, chain client, demo scripts & Parameter sweep, anomaly detection & Chain latency, saturation, anomaly detection \\
+			B\u{a}lan \c{S}tefan-Valentin (C) & Besu network, \texttt{Anchor.sol} and its tests, chain client, demo scripts & Parameter sweep, anomaly detection (Extension~A) & Chain latency, saturation, anomaly detection \\
 			\bottomrule
 		\end{tabular}
 		\caption{Responsibilities and completed work of each member.}
 		\label{tab:contrib}
 	\end{table}
-	Each package was committed from its owner's own account; the commit history shows the split.
+	All three members contributed to writing the report.
 
-\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-		\footnotesize
+{\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{-2pt}\setlength{\parskip}{0pt}
+		\small
 		\bibitem{haber} S.~Haber, W.~S. Stornetta, ``How to Time-Stamp a Digital Document,'' \emph{Journal of Cryptology}, vol.~3, no.~2, 1991, pp.~99--111.
 		\bibitem{nakamoto} S.~Nakamoto, ``Bitcoin: A Peer-to-Peer Electronic Cash System,'' 2008.
 		\bibitem{ethereum} G.~Wood, ``Ethereum: A Secure Decentralised Generalised Transaction Ledger,'' Ethereum Yellow Paper, 2014.
@@ -629,9 +631,12 @@ The system of the midterm worked at 50 devices. Scaling it to 200 devices and ad
 		\bibitem{pbft} M.~Castro, B.~Liskov, ``Practical Byzantine Fault Tolerance,'' \emph{Proc.\ 3rd USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, 1999, pp.~173--186.
 		\bibitem{qbft} H.~Moniz, ``The Istanbul BFT Consensus Algorithm,'' arXiv:2002.03613, 2020.
 		\bibitem{besu} Hyperledger Besu documentation, \emph{QBFT consensus protocol}, \url{https://besu.hyperledger.org}, accessed November 2026.
-	\end{thebibliography}
+	\end{thebibliography}}
 
+	\newpage
 	\appendix
+	\small
+	\lstset{aboveskip=3pt,belowskip=3pt}
 	\section{Code excerpt: a sensor signs its message}
 	From \texttt{edge/main.py}. The signature is made with the private key of that sensor.
 	\begin{lstlisting}[language=Python]
