@@ -1,0 +1,374 @@
+anchor client: account 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, first nonce 32382
+Connected to Mosquitto, subscribed to sensors/#
+Gateway running in mode 'anchoring', 8 workers, batch window 500 ms. Logs: results/matrix_20261116_204653/anchoring_20261116_210945_d200_s2*.csv. Waiting for data...
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 4%, chain pending 0
+110 saved, 0 rejected, backlog 1, CPU 14%, chain pending 1
+batch 6: 110 messages, root af13297b64ab... confirmed in block 738
+440 saved, 0 rejected, backlog 0, CPU 38%, chain pending 2
+472 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 7: 199 messages, root 4149e46c5acd... confirmed in block 739
+batch 8: 233 messages, root c984625a7dd1... confirmed in block 739
+batch 9: 232 messages, root 4df9558db859... confirmed in block 739
+batch 10: 244 messages, root 7099c0dca2e2... confirmed in block 739
+456 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+479 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 11: 229 messages, root 257577fa68a6... confirmed in block 740
+batch 12: 231 messages, root 6c614daa441f... confirmed in block 740
+batch 13: 244 messages, root f52ff411a814... confirmed in block 740
+batch 14: 234 messages, root 879d3854f7c4... confirmed in block 740
+475 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+472 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 15: 233 messages, root 84fc6951f395... confirmed in block 741
+batch 16: 238 messages, root bf96ecd6d3a9... confirmed in block 741
+batch 17: 232 messages, root bbd117903911... confirmed in block 741
+batch 18: 239 messages, root 69fce8c9fd41... confirmed in block 741
+470 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+470 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 19: 235 messages, root b88321c17ef5... confirmed in block 742
+batch 20: 236 messages, root 8c562cdf2390... confirmed in block 742
+batch 21: 237 messages, root 71fb36953ce1... confirmed in block 742
+batch 22: 232 messages, root cc0f3d15b586... confirmed in block 742
+470 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+472 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 23: 235 messages, root e09f01e3ec74... confirmed in block 743
+batch 24: 237 messages, root 5d3433f0bc46... confirmed in block 743
+batch 25: 234 messages, root 3569add2cdd0... confirmed in block 743
+batch 26: 235 messages, root a0f32fa5884a... confirmed in block 743
+457 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+486 saved, 0 rejected, backlog 0, CPU 38%, chain pending 4
+batch 27: 236 messages, root 4027139433a9... confirmed in block 744
+batch 28: 220 messages, root c5a974dabe6b... confirmed in block 744
+batch 29: 252 messages, root 825ef2289df4... confirmed in block 744
+batch 30: 239 messages, root 092957ab9500... confirmed in block 744
+469 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+467 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 31: 230 messages, root cfa383751d1b... confirmed in block 745
+batch 32: 239 messages, root eb0f66a503d5... confirmed in block 745
+batch 33: 233 messages, root af6e2c840f9b... confirmed in block 745
+batch 34: 225 messages, root e9c8a515ae85... confirmed in block 745
+471 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+474 saved, 0 rejected, backlog 0, CPU 42%, chain pending 4
+batch 35: 244 messages, root 6bda0d8f8877... confirmed in block 746
+batch 36: 239 messages, root d148c4811327... confirmed in block 746
+batch 37: 235 messages, root 3e57c0888d15... confirmed in block 746
+batch 38: 234 messages, root 010f1ac52843... confirmed in block 746
+467 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+468 saved, 0 rejected, backlog 1, CPU 40%, chain pending 4
+batch 39: 231 messages, root f60526119ab0... confirmed in block 747
+batch 40: 233 messages, root 07d4319546eb... confirmed in block 747
+batch 41: 239 messages, root a5a8e821808a... confirmed in block 747
+batch 42: 231 messages, root 2f78470bda1a... confirmed in block 747
+481 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+467 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 43: 236 messages, root 38837e69ccae... confirmed in block 748
+batch 44: 244 messages, root 17a941e49224... confirmed in block 748
+batch 45: 215 messages, root 65691de86b89... confirmed in block 748
+batch 46: 255 messages, root 93853561f2e9... confirmed in block 748
+464 saved, 0 rejected, backlog 1, CPU 40%, chain pending 2
+479 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 47: 239 messages, root 5016e1d00235... confirmed in block 749
+batch 48: 223 messages, root f47708ef973a... confirmed in block 749
+batch 49: 243 messages, root f7ea25f61de0... confirmed in block 749
+batch 50: 239 messages, root 0cdea7d04ff6... confirmed in block 749
+437 saved, 0 rejected, backlog 0, CPU 37%, chain pending 2
+505 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 51: 236 messages, root ccc8a3c343a3... confirmed in block 750
+batch 52: 204 messages, root 296e71482493... confirmed in block 750
+batch 53: 260 messages, root 3d6b8363098b... confirmed in block 750
+batch 54: 238 messages, root 36d9af062ffd... confirmed in block 750
+468 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+467 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 55: 241 messages, root bf8b514c7af4... confirmed in block 751
+batch 56: 229 messages, root 8492f102ef13... confirmed in block 751
+batch 57: 231 messages, root 03d7d57485e8... confirmed in block 751
+batch 58: 227 messages, root 69902288d0a9... confirmed in block 751
+480 saved, 0 rejected, backlog 0, CPU 43%, chain pending 2
+458 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 59: 250 messages, root f1687ca93f13... confirmed in block 752
+batch 60: 241 messages, root 6d1c4d9ba253... confirmed in block 752
+batch 61: 223 messages, root d98dc6d67d89... confirmed in block 752
+batch 62: 236 messages, root 465116a00318... confirmed in block 752
+482 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+469 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 63: 235 messages, root 3fce9613a43f... confirmed in block 753
+batch 64: 242 messages, root d658ec4df0e8... confirmed in block 753
+batch 65: 224 messages, root b9d88b4a28f7... confirmed in block 753
+batch 66: 246 messages, root 4fd049338310... confirmed in block 753
+467 saved, 0 rejected, backlog 1, CPU 40%, chain pending 2
+465 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 67: 238 messages, root 4d6a62f5cf9b... confirmed in block 754
+batch 68: 223 messages, root 0e403a9d757e... confirmed in block 754
+batch 69: 244 messages, root c17f938b7f37... confirmed in block 754
+batch 70: 231 messages, root 0e32c0d93aa7... confirmed in block 754
+475 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+475 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 71: 237 messages, root 947db6c65490... confirmed in block 755
+batch 72: 235 messages, root 1abe114589df... confirmed in block 755
+batch 73: 229 messages, root 14db4c245da0... confirmed in block 755
+batch 74: 248 messages, root 7596274e12fa... confirmed in block 755
+470 saved, 0 rejected, backlog 0, CPU 43%, chain pending 2
+469 saved, 0 rejected, backlog 0, CPU 38%, chain pending 4
+batch 75: 230 messages, root ddc8137d2e25... confirmed in block 756
+batch 76: 236 messages, root 4ebb40f5ab56... confirmed in block 756
+batch 77: 241 messages, root 623f7473a262... confirmed in block 756
+batch 78: 227 messages, root e9deaa47cdc6... confirmed in block 756
+463 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+419 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 79: 236 messages, root ffc4518838a2... confirmed in block 757
+batch 80: 224 messages, root 20e187394de8... confirmed in block 757
+batch 81: 242 messages, root c4942aa15ea6... confirmed in block 757
+batch 82: 188 messages, root c64c1ab83036... confirmed in block 757
+493 saved, 0 rejected, backlog 0, CPU 44%, chain pending 2
+507 saved, 0 rejected, backlog 0, CPU 43%, chain pending 4
+batch 83: 172 messages, root 220116bed382... confirmed in block 758
+batch 84: 307 messages, root a5b30385d0a0... confirmed in block 758
+batch 85: 278 messages, root 5e7abcb70c5b... confirmed in block 758
+batch 86: 243 messages, root 8c8bcd243281... confirmed in block 758
+461 saved, 0 rejected, backlog 2, CPU 39%, chain pending 2
+470 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 87: 235 messages, root 88c30422dfd7... confirmed in block 759
+batch 88: 226 messages, root bdf9aebece55... confirmed in block 759
+batch 89: 245 messages, root a5fc5eaee79d... confirmed in block 759
+batch 90: 213 messages, root eb7975948943... confirmed in block 759
+484 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+467 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 91: 254 messages, root 8517bf4c0b95... confirmed in block 760
+batch 92: 236 messages, root e15a658e4899... confirmed in block 760
+batch 93: 232 messages, root 69dbb7e3a2af... confirmed in block 760
+batch 94: 241 messages, root 784b35eee86d... confirmed in block 760
+476 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+473 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 95: 241 messages, root a836809b3a14... confirmed in block 761
+batch 96: 232 messages, root e0fe9d4a9236... confirmed in block 761
+batch 97: 229 messages, root 4b71e07e9a29... confirmed in block 761
+batch 98: 245 messages, root e3433f485d2f... confirmed in block 761
+472 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+452 saved, 0 rejected, backlog 5, CPU 39%, chain pending 4
+batch 99: 236 messages, root 14f260ac8d9c... confirmed in block 762
+batch 100: 232 messages, root 7dd379e3bfa9... confirmed in block 762
+batch 101: 234 messages, root 00efb217df2d... confirmed in block 762
+batch 102: 223 messages, root c150ab6c60ae... confirmed in block 762
+484 saved, 0 rejected, backlog 1, CPU 43%, chain pending 2
+476 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 103: 230 messages, root f2507d444f03... confirmed in block 763
+batch 104: 248 messages, root 48179cd0b589... confirmed in block 763
+batch 105: 238 messages, root 70ffb7539b73... confirmed in block 763
+batch 106: 245 messages, root 2dd87a7c48f9... confirmed in block 763
+470 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+458 saved, 0 rejected, backlog 1, CPU 39%, chain pending 4
+batch 107: 229 messages, root ffc06ba45f24... confirmed in block 764
+batch 108: 234 messages, root 07482ac7988b... confirmed in block 764
+batch 109: 236 messages, root 63314327ee47... confirmed in block 764
+batch 110: 220 messages, root c9e283d3e198... confirmed in block 764
+485 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+456 saved, 0 rejected, backlog 1, CPU 40%, chain pending 4
+batch 111: 252 messages, root 802e7ff0bd31... confirmed in block 765
+batch 112: 232 messages, root 3d739c340718... confirmed in block 765
+batch 113: 235 messages, root 5d3cd1b2f733... confirmed in block 765
+batch 114: 224 messages, root 025eda934eb6... confirmed in block 765
+465 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+491 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 115: 252 messages, root 08e0f6bed151... confirmed in block 766
+batch 116: 215 messages, root de041ca5877b... confirmed in block 766
+batch 117: 255 messages, root 77f827e855be... confirmed in block 766
+batch 118: 231 messages, root 039dba00072a... confirmed in block 766
+469 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+472 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 119: 222 messages, root 014c79759883... confirmed in block 767
+batch 120: 249 messages, root 1b358d92e7b6... confirmed in block 767
+batch 121: 240 messages, root 3d139a6562fe... confirmed in block 767
+batch 122: 233 messages, root e2a744fc3327... confirmed in block 767
+472 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+465 saved, 0 rejected, backlog 0, CPU 37%, chain pending 4
+batch 123: 229 messages, root 0d945c00541e... confirmed in block 768
+batch 124: 238 messages, root 3aa612433206... confirmed in block 768
+batch 125: 238 messages, root facffa2ac152... confirmed in block 768
+batch 126: 233 messages, root 0f7a4ad6dc16... confirmed in block 768
+474 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+473 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 127: 244 messages, root 66cbd0b2253b... confirmed in block 769
+batch 128: 226 messages, root 305b23ff4c95... confirmed in block 769
+batch 129: 241 messages, root ef9cb36f0028... confirmed in block 769
+batch 130: 238 messages, root 255d86f90b02... confirmed in block 769
+469 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+474 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 131: 224 messages, root 4d84d5528a1a... confirmed in block 770
+batch 132: 246 messages, root 5517bac08366... confirmed in block 770
+batch 133: 236 messages, root bee4ce021990... confirmed in block 770
+batch 134: 236 messages, root 53847583df5a... confirmed in block 770
+471 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+450 saved, 0 rejected, backlog 3, CPU 42%, chain pending 4
+batch 135: 238 messages, root e7c7f36c3218... confirmed in block 771
+batch 136: 231 messages, root 2bb39533988f... confirmed in block 771
+batch 137: 237 messages, root bbe84749990c... confirmed in block 771
+batch 138: 215 messages, root b79932cb45ae... confirmed in block 771
+491 saved, 0 rejected, backlog 0, CPU 42%, chain pending 2
+469 saved, 0 rejected, backlog 0, CPU 38%, chain pending 4
+batch 139: 256 messages, root 0efcf4cf1eb0... confirmed in block 772
+batch 140: 233 messages, root 8164a41a84f4... confirmed in block 772
+batch 141: 235 messages, root bd2478a2f5c7... confirmed in block 772
+batch 142: 236 messages, root 4da8a6e6fe34... confirmed in block 772
+472 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+464 saved, 0 rejected, backlog 1, CPU 40%, chain pending 4
+batch 143: 234 messages, root 35f0f626a54a... confirmed in block 773
+batch 144: 234 messages, root cca0d67ad829... confirmed in block 773
+batch 145: 232 messages, root 4ca3923d7284... confirmed in block 773
+batch 146: 234 messages, root 288dafefda73... confirmed in block 773
+478 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+453 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 147: 242 messages, root eabc986d5e52... confirmed in block 774
+batch 148: 240 messages, root 0931209fc3e4... confirmed in block 774
+batch 149: 229 messages, root fcd2f2329d74... confirmed in block 774
+batch 150: 217 messages, root 8210cb32d9fe... confirmed in block 774
+488 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+464 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 151: 259 messages, root 84168f9dc813... confirmed in block 775
+batch 152: 229 messages, root 5af6002230cf... confirmed in block 775
+batch 153: 243 messages, root 2e8ae4b6404e... confirmed in block 775
+batch 154: 230 messages, root 2f78970a34de... confirmed in block 775
+473 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+475 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 155: 228 messages, root 4dab79fbc7f7... confirmed in block 776
+batch 156: 234 messages, root a36129534644... confirmed in block 776
+batch 157: 246 messages, root 378a89ba3f78... confirmed in block 776
+batch 158: 236 messages, root 6aa8e0f41727... confirmed in block 776
+471 saved, 0 rejected, backlog 0, CPU 42%, chain pending 2
+470 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 159: 237 messages, root 7f0510cc3d0b... confirmed in block 777
+batch 160: 235 messages, root a029b3a236e6... confirmed in block 777
+batch 161: 233 messages, root 0fa8c33cacab... confirmed in block 777
+batch 162: 238 messages, root 9713448ee9f7... confirmed in block 777
+470 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+468 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 163: 225 messages, root 804ca676f290... confirmed in block 778
+batch 164: 238 messages, root 1ec619af9aa0... confirmed in block 778
+batch 165: 239 messages, root 7de935465747... confirmed in block 778
+batch 166: 239 messages, root 4dbdbb06a3a7... confirmed in block 778
+473 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+453 saved, 0 rejected, backlog 1, CPU 39%, chain pending 4
+batch 167: 235 messages, root 224c2e9bb116... confirmed in block 779
+batch 168: 232 messages, root c69c8bf18f86... confirmed in block 779
+batch 169: 231 messages, root 41386eded4fe... confirmed in block 779
+batch 170: 223 messages, root ce0b9913f7d1... confirmed in block 779
+466 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+490 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 171: 245 messages, root 1511f950810e... confirmed in block 780
+batch 172: 226 messages, root 01275e07fa43... confirmed in block 780
+batch 173: 242 messages, root c6a9f66a88a9... confirmed in block 780
+batch 174: 236 messages, root 0fd922b933cb... confirmed in block 780
+471 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+470 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 175: 219 messages, root 5f91cf98a0d2... confirmed in block 781
+batch 176: 258 messages, root 2a5cd6bdfd9b... confirmed in block 781
+batch 177: 236 messages, root 19eb068e2a4a... confirmed in block 781
+batch 178: 229 messages, root d4737df6368b... confirmed in block 781
+478 saved, 0 rejected, backlog 0, CPU 43%, chain pending 2
+470 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 179: 242 messages, root 6e7b40c751e8... confirmed in block 782
+batch 180: 243 messages, root 635320f351ad... confirmed in block 782
+batch 181: 230 messages, root 9b62c5179824... confirmed in block 782
+batch 182: 240 messages, root 9b8dd47ba88b... confirmed in block 782
+474 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+466 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 183: 234 messages, root 39142260100c... confirmed in block 783
+batch 184: 237 messages, root e0b9c8628e82... confirmed in block 783
+batch 185: 235 messages, root 56c7883f1ab3... confirmed in block 783
+batch 186: 231 messages, root fd5dda9c48e2... confirmed in block 783
+472 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+469 saved, 0 rejected, backlog 2, CPU 38%, chain pending 4
+batch 187: 238 messages, root 6614a8a18fc2... confirmed in block 784
+batch 188: 232 messages, root 709789f3da3a... confirmed in block 784
+batch 189: 233 messages, root 4aa4c7fc2e2b... confirmed in block 784
+batch 190: 245 messages, root 222395291c12... confirmed in block 784
+469 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+457 saved, 0 rejected, backlog 9, CPU 38%, chain pending 4
+batch 191: 234 messages, root a7c6e26245db... confirmed in block 785
+batch 192: 229 messages, root 0eb4653129b1... confirmed in block 785
+batch 193: 240 messages, root 68d82d08c5c7... confirmed in block 785
+batch 194: 213 messages, root 4ab1cbf4b54e... confirmed in block 785
+486 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+472 saved, 0 rejected, backlog 0, CPU 39%, chain pending 4
+batch 195: 259 messages, root fc48cfb4a763... confirmed in block 786
+batch 196: 231 messages, root ad2f1f7699f2... confirmed in block 786
+batch 197: 236 messages, root 6d76cf4130a1... confirmed in block 786
+batch 198: 235 messages, root 7707c96e5949... confirmed in block 786
+456 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+470 saved, 0 rejected, backlog 1, CPU 39%, chain pending 4
+batch 199: 240 messages, root 3bef601e3304... confirmed in block 787
+batch 200: 218 messages, root 2a4f519235cf... confirmed in block 787
+batch 201: 254 messages, root 3234bc4a7241... confirmed in block 787
+batch 202: 218 messages, root 3c4ce4b6e574... confirmed in block 787
+477 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+478 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 203: 243 messages, root a9b240e780e5... confirmed in block 788
+batch 204: 225 messages, root 8c16eed6f87e... confirmed in block 788
+batch 205: 254 messages, root 17259d53c3cb... confirmed in block 788
+batch 206: 225 messages, root 7acdacd16c71... confirmed in block 788
+471 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+452 saved, 0 rejected, backlog 0, CPU 38%, chain pending 4
+batch 207: 242 messages, root 5227d310d422... confirmed in block 789
+batch 208: 233 messages, root b16594cbc17c... confirmed in block 789
+batch 209: 234 messages, root d0665bbb30bf... confirmed in block 789
+batch 210: 218 messages, root 2d1393f13cfd... confirmed in block 789
+491 saved, 0 rejected, backlog 0, CPU 42%, chain pending 2
+449 saved, 0 rejected, backlog 3, CPU 38%, chain pending 4
+batch 211: 248 messages, root cc242ab2b9a8... confirmed in block 790
+batch 212: 246 messages, root c7229d08ef2b... confirmed in block 790
+batch 213: 238 messages, root 75ae71238323... confirmed in block 790
+batch 214: 205 messages, root 5608ebb6a250... confirmed in block 790
+439 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+525 saved, 0 rejected, backlog 0, CPU 43%, chain pending 4
+batch 215: 227 messages, root f169ca5aeb28... confirmed in block 791
+batch 216: 222 messages, root 0e8cee14beb6... confirmed in block 791
+batch 217: 229 messages, root e5e9791f68ef... confirmed in block 791
+batch 218: 287 messages, root 1ff345e54be7... confirmed in block 791
+462 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+478 saved, 0 rejected, backlog 0, CPU 41%, chain pending 4
+batch 219: 218 messages, root c8a51b3b581c... confirmed in block 792
+batch 220: 245 messages, root 64d44a97de9b... confirmed in block 792
+batch 221: 249 messages, root 2b21cdd34d86... confirmed in block 792
+batch 222: 237 messages, root 387a8498bb20... confirmed in block 792
+433 saved, 0 rejected, backlog 0, CPU 37%, chain pending 2
+491 saved, 0 rejected, backlog 0, CPU 45%, chain pending 4
+batch 223: 226 messages, root d5d02a726f18... confirmed in block 793
+batch 224: 197 messages, root 7c93c96910ab... confirmed in block 793
+batch 225: 274 messages, root 0f6d8c6a1d9c... confirmed in block 793
+batch 226: 221 messages, root 89d346644f9f... confirmed in block 793
+473 saved, 0 rejected, backlog 0, CPU 41%, chain pending 2
+480 saved, 0 rejected, backlog 0, CPU 42%, chain pending 4
+batch 227: 250 messages, root c6e1535752a8... confirmed in block 794
+batch 228: 222 messages, root 70f58cfc4783... confirmed in block 794
+batch 229: 249 messages, root 4bb61ae49948... confirmed in block 794
+batch 230: 234 messages, root b01f7822d954... confirmed in block 794
+480 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+470 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 231: 241 messages, root dd54e459393e... confirmed in block 795
+batch 232: 237 messages, root ebab2535921b... confirmed in block 795
+batch 233: 234 messages, root 55aa962004be... confirmed in block 795
+batch 234: 238 messages, root b6cc52396648... confirmed in block 795
+469 saved, 0 rejected, backlog 0, CPU 40%, chain pending 2
+473 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 235: 230 messages, root 394736e7ba4a... confirmed in block 796
+batch 236: 234 messages, root 936f049a8ad7... confirmed in block 796
+batch 237: 236 messages, root ea7837ea880a... confirmed in block 796
+batch 238: 238 messages, root ef3bd03dddac... confirmed in block 796
+472 saved, 0 rejected, backlog 0, CPU 39%, chain pending 2
+463 saved, 0 rejected, backlog 0, CPU 40%, chain pending 4
+batch 239: 224 messages, root 673650252b30... confirmed in block 797
+batch 240: 250 messages, root b28daf27039e... confirmed in block 797
+batch 241: 229 messages, root 886d6bfe2ac7... confirmed in block 797
+batch 242: 233 messages, root 9efd3bc07203... confirmed in block 797
+474 saved, 0 rejected, backlog 0, CPU 42%, chain pending 2
+283 saved, 0 rejected, backlog 0, CPU 26%, chain pending 4
+batch 243: 244 messages, root 1d7bccba3722... confirmed in block 798
+batch 244: 234 messages, root 9ce961ca8fb0... confirmed in block 798
+batch 245: 240 messages, root 4744ad76ee3e... confirmed in block 798
+batch 246: 46 messages, root eb2f7c564346... confirmed in block 798
+0 saved, 0 rejected, backlog 0, CPU 8%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+0 saved, 0 rejected, backlog 0, CPU 5%, chain pending 0
+
+Stopping...
+0 saved, 0 rejected, backlog 0, CPU 6%, chain pending 0
+Stopped.
