@@ -1,0 +1,87 @@
+{
+ "train_runs": [
+  "d50_s1",
+  "d200_s1",
+  "d50_s2",
+  "d200_s2",
+  "d50_s3",
+  "d200_s3"
+ ],
+ "test_runs": [
+  "d50_s4",
+  "d200_s4",
+  "d50_s5",
+  "d200_s5"
+ ],
+ "kinds": {
+  "duplicate": {
+   "threshold": 2,
+   "train_f1": 0.9230769230769231,
+   "precision": 0.9512195121951219,
+   "recall": 0.9285714285714286,
+   "f1": 0.9397590361445782,
+   "false_alarm_seconds": 4,
+   "mean_delay_s": 0.4166666666666667,
+   "found_by_strength": {
+    "1": [
+     4,
+     4
+    ],
+    "3": [
+     4,
+     4
+    ],
+    "10": [
+     4,
+     4
+    ]
+   }
+  },
+  "backwards": {
+   "threshold": 2,
+   "train_f1": 0.9543568464730291,
+   "precision": 1.0,
+   "recall": 0.9036144578313253,
+   "f1": 0.9493670886075949,
+   "false_alarm_seconds": 0,
+   "mean_delay_s": 0.3333333333333333,
+   "found_by_strength": {
+    "1": [
+     4,
+     4
+    ],
+    "3": [
+     4,
+     4
+    ],
+    "10": [
+     4,
+     4
+    ]
+   }
+  },
+  "failstreak": {
+   "threshold": 2,
+   "train_f1": 0.888888888888889,
+   "precision": 1.0,
+   "recall": 0.8,
+   "f1": 0.888888888888889,
+   "false_alarm_seconds": 0,
+   "mean_delay_s": 0.0,
+   "found_by_strength": {
+    "2": [
+     4,
+     4
+    ],
+    "3": [
+     4,
+     4
+    ],
+    "5": [
+     4,
+     4
+    ]
+   }
+  }
+ }
+}
