@@ -32,9 +32,16 @@ chain/deployment.json
 # IDE
 .idea/
 
-# only the run behind the midterm figures is committed; the others are local noise
+# Results: only these are committed (logs gzipped); every other run folder is local noise
 results/*
 !results/experiments_20261105_051721/
+!results/final_matrix/
+!results/extension_b/
+!results/extension_a/
+!results/tamper_final/
+results/final_matrix/*.csv
+!results/final_matrix/*.csv.gz
+!results/final_matrix/summary_*.csv
 
 # study notes stay local, they are not a deliverable
 docs/study_notes*
