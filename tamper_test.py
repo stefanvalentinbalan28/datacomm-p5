@@ -54,6 +54,7 @@ INFLUX_URL = "http://127.0.0.1:8086"
 INFLUX_TOKEN = "token_secret_proiect5"
 INFLUX_ORG = "proiect5"
 INFLUX_BUCKET = "iot_data"
+RUN_START = int(time.time())     # when this test run started: older test records are ignored
 
 
 def private_key_of(device_id):
@@ -114,7 +115,7 @@ def check_record(record):
 def read_records(influx):
     """All test records in InfluxDB, with the exact timestamp in nanoseconds (t_ns)."""
     flux = f'''
-        from(bucket: "{INFLUX_BUCKET}") |> range(start: -2h)
+        from(bucket: "{INFLUX_BUCKET}") |> range(start: {RUN_START})
           |> filter(fn: (r) => r._measurement == "sensor_measurements" and r.device_id =~ /^tamper_/)
           |> pivot(rowKey: ["_time", "device_id", "type"], columnKey: ["_field"], valueColumn: "_value")
           |> map(fn: (r) => ({{r with t_ns: uint(v: r._time)}}))
